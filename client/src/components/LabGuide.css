@@ -1,0 +1,108 @@
+.guide-page {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  height: calc(100vh - 110px);
+  overflow: hidden;
+}
+
+.guide-sidebar {
+  border-right: 1px solid var(--border);
+  padding: 20px 12px;
+  overflow-y: auto;
+  background: var(--bg-primary);
+}
+
+.guide-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  padding: 0 8px;
+}
+
+.guide-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guide-nav-btn {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+  line-height: 1.3;
+}
+.guide-nav-btn:hover {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+.guide-nav-btn.active {
+  background: rgba(68, 136, 255, 0.12);
+  color: var(--accent-cyan);
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+.guide-content {
+  overflow-y: auto;
+  padding: 28px 32px;
+  background: var(--bg-primary);
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.guide-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-blue);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  animation: itemIn 0.3s ease backwards;
+}
+.guide-item:nth-child(2) { animation-delay: 0.05s; }
+.guide-item:nth-child(3) { animation-delay: 0.1s; }
+.guide-item:nth-child(4) { animation-delay: 0.15s; }
+.guide-item:nth-child(5) { animation-delay: 0.2s; }
+@keyframes itemIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.item-heading {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  margin-bottom: 6px;
+}
+
+.item-text {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+@media (max-width: 768px) {
+  .guide-page { grid-template-columns: 1fr; }
+  .guide-sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+}
